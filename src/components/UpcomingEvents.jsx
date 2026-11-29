@@ -1,6 +1,29 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Calendar, MapPin, ArrowRight, Ticket } from 'lucide-react';
 import { PAST_EVENTS, UPCOMING_EVENTS } from '../data/eventsData';
+
+function YanoCheckoutButton({ checkoutId }) {
+  useEffect(() => {
+    if (document.getElementById('yano-checkout-embed')) return;
+
+    const script = document.createElement('script');
+    script.id = 'yano-checkout-embed';
+    script.src = 'https://yano.club/embed.js';
+    script.async = true;
+    script.onerror = () => console.error('Unable to load the Yano checkout embed.');
+    document.body.appendChild(script);
+  }, []);
+
+  return (
+    <button
+      type="button"
+      className="neckt-btn neckt-btn--ticket"
+      data-yano-checkout={checkoutId}
+    >
+      Book passes
+    </button>
+  );
+}
 
 export function UpcomingEvents({ onSelectTicket }) {
   return (
@@ -136,7 +159,9 @@ export function UpcomingEvents({ onSelectTicket }) {
 
                   {/* Action Row */}
                   <div className="neckt-event-card__action">
-                    {event.ticketUrl ? (
+                    {event.yanoCheckout ? (
+                      <YanoCheckoutButton checkoutId={event.yanoCheckout} />
+                    ) : event.ticketUrl ? (
                       <a
                         className="neckt-btn neckt-btn--ticket"
                         href={event.ticketUrl}

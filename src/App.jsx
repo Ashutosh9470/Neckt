@@ -96,6 +96,7 @@ export function App() {
   return (
     <PageFrame onOpenContact={handleContact} onExploreEvents={() => navigate('/events')}>
       <Hero />
+      <HomeEventFeature eventId="riwaayat-e-sama-2026" onSelectTicket={handleTickets} />
       <HomeEventFeature onSelectTicket={handleTickets} />
       <HomeSummary />
     </PageFrame>

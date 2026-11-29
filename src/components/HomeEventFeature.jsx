@@ -1,14 +1,25 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ArrowRight, Calendar, MapPin, Ticket } from 'lucide-react';
 import { UPCOMING_EVENTS } from '../data/eventsData';
 
-export function HomeEventFeature({ onSelectTicket }) {
-  const event = UPCOMING_EVENTS.find((item) => item.id === 'after-dark-2026');
+export function HomeEventFeature({ eventId = 'after-dark-2026', onSelectTicket }) {
+  const event = UPCOMING_EVENTS.find((item) => item.id === eventId);
+
+  useEffect(() => {
+    if (!event?.yanoCheckout || document.getElementById('yano-checkout-embed')) return;
+
+    const script = document.createElement('script');
+    script.id = 'yano-checkout-embed';
+    script.src = 'https://yano.club/embed.js';
+    script.async = true;
+    script.onerror = () => console.error('Unable to load the Yano checkout embed.');
+    document.body.appendChild(script);
+  }, [event]);
 
   if (!event) return null;
 
   return (
-    <section className="neckt-home-event neckt-section" aria-labelledby="home-event-title">
+    <section className="neckt-home-event neckt-section" aria-labelledby={`home-event-title-${event.id}`}>
       <div className="neckt-container">
         <div className="neckt-home-event__layout">
           <div className="neckt-home-event__media">
@@ -21,7 +32,7 @@ export function HomeEventFeature({ onSelectTicket }) {
               <span className="neckt-kicker-line" />
               <span className="neckt-kicker-text">UP NEXT AT NECKT</span>
             </div>
-            <h2 id="home-event-title">{event.title}</h2>
+            <h2 id={`home-event-title-${event.id}`}>{event.title}</h2>
             <p className="neckt-home-event__description">{event.description}</p>
 
             <div className="neckt-home-event__meta">
@@ -34,7 +45,17 @@ export function HomeEventFeature({ onSelectTicket }) {
             </ul>
 
             <div className="neckt-home-event__actions">
-              {event.ticketUrl ? (
+              {event.yanoCheckout ? (
+                <button
+                  type="button"
+                  className="neckt-btn neckt-btn--primary"
+                  data-yano-checkout={event.yanoCheckout}
+                >
+                  <Ticket size={16} />
+                  <span>BOOK PASSES</span>
+                  <ArrowRight size={14} />
+                </button>
+              ) : event.ticketUrl ? (
                 <a
                   className="neckt-btn neckt-btn--primary"
                   href={event.ticketUrl}
