@@ -50,6 +50,7 @@ export function UpcomingEvents({ onSelectTicket }) {
             {UPCOMING_EVENTS.map((event, idx) => (
               <article
                 key={event.id}
+                id={event.id}
                 className="neckt-event-card"
                 style={{ animationDelay: `${idx * 0.1}s` }}
               >

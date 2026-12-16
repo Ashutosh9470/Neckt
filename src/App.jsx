@@ -13,6 +13,7 @@ import PageIntro from './components/PageIntro';
 import HomeSummary from './components/HomeSummary';
 import HomeEventFeature from './components/HomeEventFeature';
 import NotFoundPage from './components/NotFoundPage';
+import EventPopup from './components/EventPopup';
 import { updateDocumentSeo } from './seo';
 
 const routes = {
@@ -70,11 +71,40 @@ function RoutedPage({ route, onContact, onTickets }) {
   return null;
 }
 
+function HomePage({ onSelectTicket }) {
+  const [isEventPopupOpen, setIsEventPopupOpen] = React.useState(true);
+
+  return (
+    <>
+      <Hero />
+      <HomeEventFeature eventId="riwaayat-e-sama-2026" onSelectTicket={onSelectTicket} />
+      <HomeEventFeature onSelectTicket={onSelectTicket} />
+      <HomeSummary />
+      {isEventPopupOpen && (
+        <EventPopup
+          onClose={() => setIsEventPopupOpen(false)}
+          onViewEvent={() => {
+            setIsEventPopupOpen(false);
+            navigate('/events#riwaayat-e-sama-2026');
+          }}
+        />
+      )}
+    </>
+  );
+}
+
 export function App() {
   const route = useCurrentRoute();
 
   React.useEffect(() => {
     updateDocumentSeo(route);
+  }, [route]);
+
+  React.useEffect(() => {
+    const targetId = window.location.hash.slice(1);
+    if (targetId) {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+    }
   }, [route]);
 
   const handleContact = () => {
@@ -95,10 +125,7 @@ export function App() {
 
   return (
     <PageFrame onOpenContact={handleContact} onExploreEvents={() => navigate('/events')}>
-      <Hero />
-      <HomeEventFeature eventId="riwaayat-e-sama-2026" onSelectTicket={handleTickets} />
-      <HomeEventFeature onSelectTicket={handleTickets} />
-      <HomeSummary />
+      <HomePage onSelectTicket={handleTickets} />
     </PageFrame>
   );
 }

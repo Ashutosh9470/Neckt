@@ -1,6 +1,6 @@
 import literatiCover from '../assets/literati.jpg';
 import afterDarkCover from '../assets/after_dark.JPEG';
-import riwaayatCover from '../assets/sufi.jpeg';
+import riwaayatCover from '../assets/sufi.PNG';
 
 const literatiEvent = {
     id: 'literati-26-roots-and-rhythm',
@@ -71,7 +71,7 @@ export const UPCOMING_EVENTS = [
     tag: 'A HERITAGE SUFI MEHFIL · PRESENTED BY NECKT',
     date: '23 DECEMBER',
     time: '',
-    venue: 'Location to be announced',
+    venue: 'Romeo Lane, Patna',
     description:
       'Step into an evening where timeless poetry meets the soul-stirring power of Sufi music. RIWAAYAT-E-SAMA is a celebration of the rich heritage of Sufi musical traditions, bringing together the captivating voices of traditional Qawwali, soulful melodies and poetry that speaks beyond words. Inspired by the timeless spirit of the mehfil, the evening invites you to experience powerful vocals, rhythmic tabla and harmonium, poetic expression and the collective energy of a live musical gathering. More than a concert, it is an evening dedicated to music, heritage, emotion and togetherness - where every verse carries a story and every melody leaves an impression. An evening steeped in tradition, carried by music. Produced and promoted by NECKT.',
     image: riwaayatCover,
